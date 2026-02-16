@@ -1,0 +1,20 @@
+.navbar {
+  background: #343a40;
+  padding: 10px;
+  text-align: center;
+  height: 12rem;
+}
+
+.navbar button {
+  margin-top: 7rem;
+  margin-left:0.5rem ;
+  padding: 8px 14px;
+  background: #17a2b8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+}
+
+.navbar button:hover {
+  background: #117a8b;
+}
