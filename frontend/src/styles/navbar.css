@@ -1,20 +1,66 @@
 .navbar {
-  background: #343a40;
-  padding: 10px;
-  text-align: center;
-  height: 12rem;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  padding: 15px 30px !important;
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+}
+
+.navbar .navbar-brand {
+  color: var(--brand-primary) !important;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+}
+
+.navbar .nav-link {
+  color: var(--text-dark) !important;
+  font-weight: 500;
+  margin: 0 10px;
+  position: relative;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Base Arrow (hidden by default) */
+.navbar .nav-link::before {
+  content: '➤';
+  font-size: 0.8rem;
+  color: var(--brand-accent);
+  opacity: 0;
+  transform: translateX(-15px);
+  position: absolute;
+  left: -15px;
+  transition: all 0.3s ease;
+}
+
+/* Show Arrow on Hover */
+.navbar .nav-link:hover::before {
+  opacity: 1;
+  transform: translateX(0px);
+}
+
+.navbar .nav-link:hover {
+  color: var(--brand-primary) !important;
+  transform: translateX(8px);
 }
 
 .navbar button {
-  margin-top: 7rem;
-  margin-left:0.5rem ;
-  padding: 8px 14px;
-  background: #17a2b8;
+  padding: 8px 18px;
+  background: var(--brand-accent);
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: transform 0.2s, background 0.3s;
 }
 
 .navbar button:hover {
-  background: #117a8b;
+  background: #138496;
+  transform: translateY(-2px);
 }

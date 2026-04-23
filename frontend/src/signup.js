@@ -1,14 +1,15 @@
 import React, { useState } from "react";
 import "./styles/form.css";
 
-function Signup() {
+function Signup({ setPage }) {
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("student");
 
   const handleSignup = () => {
-    fetch("http://localhost:5000/api/signup", {
+    fetch("/api/signup", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -22,14 +23,17 @@ function Signup() {
     })
       .then(res => res.json())
       .then(data => {
+
         if (data.success) {
-          alert("Signup successful");
+          alert("Signup successful! Please sign in.");
           setName("");
           setEmail("");
           setPassword("");
+          setPage("login");
         } else {
-          alert("Signup failed");
+          alert(data.message || "Signup failed. Please try again.");
         }
+
       })
       .catch(() => {
         alert("Server not connected");
@@ -37,45 +41,60 @@ function Signup() {
   };
 
   return (
-    <div className="form-container">
-      <h2>Signup</h2>
+    <div className="dashboard" style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "80vh" }}>
+      <div className="dashboard-panel glass-panel" style={{ width: "100%", maxWidth: "500px", padding: "40px" }}>
+        <h2 style={{ textAlign: "center", marginBottom: "30px", fontSize: "2rem" }}>Signup</h2>
 
-      <input
-        type="text"
-        placeholder="Full Name"
-        value={name}
-        onChange={e => setName(e.target.value)}
-      />
+        <div className="form-container">
+          <form className="form-grid" style={{ gridTemplateColumns: "1fr" }} onSubmit={(e) => { e.preventDefault(); handleSignup(); }}>
+            <div className="form-group">
+              <label>Full Name</label>
+              <input
+                type="text"
+                placeholder="Enter Full Name"
+                value={name}
+                onChange={e => setName(e.target.value)}
+                required
+              />
+            </div>
 
-      <br /><br />
+            <div className="form-group">
+              <label>Email</label>
+              <input
+                type="email"
+                placeholder="Enter Email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                required
+              />
+            </div>
 
-      <input
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-      />
+            <div className="form-group">
+              <label>Password</label>
+              <input
+                type="password"
+                placeholder="Secure Password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                required
+              />
+            </div>
 
-      <br /><br />
+            <div className="form-group">
+              <label>Role</label>
+              <select value={role} onChange={e => setRole(e.target.value)}>
+                <option value="student">Student</option>
+                <option value="warden">Warden</option>
+                <option value="admin">Admin</option>
+                <option value="visitor">Visitor</option>
+                <option value="others">Others</option>
+              </select>
+            </div>
 
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={e => setPassword(e.target.value)}
-      />
-
-      <br /><br />
-
-      <select value={role} onChange={e => setRole(e.target.value)}>
-        <option value="student">Student</option>
-        <option value="warden">Warden</option>
-        <option value="admin">Admin</option>
-      </select>
-
-      <br /><br />
-
-      <button onClick={handleSignup}>Register</button>
+            <button type="submit" className="form-submit" style={{ marginTop: "20px" }}>Register</button>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }
